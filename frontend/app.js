@@ -35,12 +35,11 @@ function renderEventsList() {
         return;
     }
  
-    // Проверяем, админ ли вошел
     const savedEmail = localStorage.getItem("userEmail");
     const isAdmin = savedEmail === "admin@edu.hse.ru";
 
     filteredEvents.forEach(event => {
-        // Кнопка удаления рендерится только для админа
+       
         let deleteBtnHtml = "";
         if (isAdmin) {
             deleteBtnHtml = `
@@ -68,7 +67,7 @@ function renderEventsList() {
     });
 }
 
-// Функция удаления мероприятия (для админа)
+
 async function deleteEvent(eventId) {
     if (!confirm("Вы уверены, что хотите удалить это мероприятие?")) return;
 
@@ -93,7 +92,7 @@ async function deleteEvent(eventId) {
     }
 }
  
-// Обработчик кликов по кнопкам фильтра
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -172,7 +171,6 @@ document.getElementById("nextMonthBtn")?.addEventListener("click", () => {
     renderCalendar();
 });
  
-// Авторизация с сохранением в localStorage
 document.getElementById("loginBtn")?.addEventListener("click", async (e) => {
     e.preventDefault();
     const email = prompt("Введите вашу лицейскую почту (@edu.hse.ru):");
@@ -189,11 +187,11 @@ document.getElementById("loginBtn")?.addEventListener("click", async (e) => {
         if (response.ok) {
             alert("Успешно! " + data.message);
             
-            // Сохраняем почту в память браузера
+           
             localStorage.setItem("userEmail", email);
             
             applyUserState(email);
-            renderEventsList(); // Перерисовываем список, чтобы показать кнопку удаления если это админ
+            renderEventsList(); 
         } else {
             alert("Ошибка: " + data.detail);
         }
@@ -202,7 +200,7 @@ document.getElementById("loginBtn")?.addEventListener("click", async (e) => {
     }
 });
 
-// Функция применения состояния пользователя
+
 function applyUserState(email) {
     const loginBtn = document.getElementById("loginBtn");
     const adminSection = document.getElementById("admin-section");
@@ -349,7 +347,7 @@ async function submitNewEvent() {
     }
 }
 
-// При открытии сайта: восстанавливаем сессию, если уже входили ранее, и грузим события
+
 window.addEventListener("DOMContentLoaded", () => {
     const savedEmail = localStorage.getItem("userEmail");
     if (savedEmail) {
