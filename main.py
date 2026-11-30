@@ -4,12 +4,12 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 import database
 
-# Создаем таблицы базы данных
+
 database.Base.metadata.create_all(bind=database.engine)
 
 app = FastAPI(title="HSEvents API")
 
-# Настройка CORS для связи фронтенда и бэкенда
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -25,7 +25,7 @@ def get_db():
     finally:
         db.close()
 
-# Pydantic схемы
+
 class UserCreate(BaseModel):
     email: str
 
@@ -39,7 +39,7 @@ class EnrollRequest(BaseModel):
     email: str
     event_id: int
 
-# Маршруты (Endpoints)
+
 @app.post("/register", summary="Регистрация и вход", tags=["Пользователи"])
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
     if not user.email.endswith("@edu.hse.ru"):
@@ -99,10 +99,10 @@ class CancelRequest(BaseModel):
 
 @app.get("/my_events", summary="Получить мои записи", tags=["Мероприятия"])
 def get_my_events(email: str, db: Session = Depends(get_db)):
-    # Ищем все записи пользователя
+   
     enrollments = db.query(database.Enrollment).filter(database.Enrollment.user_email == email).all()
     event_ids = [e.event_id for e in enrollments]
-    # Достаем сами мероприятия по ID
+
     events = db.query(database.Event).filter(database.Event.id.in_(event_ids)).all()
     return events
 
@@ -116,7 +116,7 @@ def cancel_enrollment(req: CancelRequest, db: Session = Depends(get_db)):
     if not enrollment:
         raise HTTPException(status_code=404, detail="Запись не найдена")
         
-    # Возвращаем место обратно
+
     event = db.query(database.Event).filter(database.Event.id == req.event_id).first()
     if event:
         event.capacity += 1
