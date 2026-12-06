@@ -44,7 +44,7 @@ function renderEventsList() {
         if (isAdmin) {
             deleteBtnHtml = `
                 <button class="btn-danger" style="margin-top: 8px; background: #ff4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 500;" onclick="deleteEvent(${event.id})">
-                    🗑️ Удалить мероприятие
+                     Удалить мероприятие
                 </button>
             `;
         }
